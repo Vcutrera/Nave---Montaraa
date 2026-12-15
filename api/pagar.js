@@ -30,14 +30,14 @@ module.exports = async (req, res) => {
 
     // Ya está pago → lo mandamos a la página de estado del pedido
     if (['PAID', 'PARTIALLY_REFUNDED', 'REFUNDED'].includes(order.displayFinancialStatus)) {
-      res.writeHead(302, { Location: order.statusPageUrl });
+      res.writeHead(302, { Location: order.shopUrl });
       return res.end();
     }
 
     const { amount, currencyCode } = order.totalOutstandingSet.shopMoney;
     if (currencyCode !== 'ARS') return page(res, 400, 'Moneda no soportada', 'Nave solo cobra en pesos.');
     if (Number(amount) <= 0) {
-      res.writeHead(302, { Location: order.statusPageUrl });
+      res.writeHead(302, { Location: order.shopUrl });
       return res.end();
     }
 
@@ -55,7 +55,7 @@ module.exports = async (req, res) => {
         externalId: order.legacyResourceId, // ID numérico de la orden, < 36 caracteres
         amount,
         description: `Pedido ${order.name}`,
-        callbackUrl: order.statusPageUrl, // al pagar, vuelve a la página del pedido
+        callbackUrl: order.shopUrl, // al pagar, vuelve a la tienda
         durationSeconds: DURATION_SECONDS,
       });
       checkoutUrl = intent.checkout_url;
