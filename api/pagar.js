@@ -55,7 +55,8 @@ module.exports = async (req, res) => {
         externalId: order.legacyResourceId, // ID numérico de la orden, < 36 caracteres
         amount,
         description: `Pedido ${order.name}`,
-        callbackUrl: order.shopUrl, // al pagar, vuelve a la tienda
+        // al aprobarse, Nave manda al cliente a /api/volver, que confirma el pago (plan B)
+        callbackUrl: `https://${req.headers.host}/api/volver?order=${order.legacyResourceId}`,
         durationSeconds: DURATION_SECONDS,
       });
       checkoutUrl = intent.checkout_url;
