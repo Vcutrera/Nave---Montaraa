@@ -1,0 +1,7 @@
+{
+  "name": "nave-shopify",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Puente entre Shopify y Nave (Galicia): link de pago automático y orden marcada como pagada",
+  "engines": { "node": ">=18" }
+}
